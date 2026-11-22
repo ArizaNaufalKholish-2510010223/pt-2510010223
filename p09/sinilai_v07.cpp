@@ -143,17 +143,19 @@ string bacaNama() {
 // TODO 1: pindahkan SATU salinan pembacaan aman v0.6 ke sini, dengan label dari parameter.
 //         Pola: cetak label lalu ": ", baca, while (cin.fail() || di luar 0..100) { clear; ignore; pesan; baca lagi }.
 double bacaKomponen(string label) {
-    double nilai = 0;
+   double nilai = 0;
     cout << label << ": ";
     cin >> nilai;
+
     while (cin.fail() || nilai < 0 || nilai > 100) {
         if (cin.fail()) {
-            cout << "Itu bukan angka. Coba lagi: ";
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Itu bukan angka. ";
         } else {
-            cout << "Harus 0 sampai 100. Coba lagi: ";
+            cout << "Harus 0 sampai 100. ";
         }
-        cin.clear();
-        cin.ignore(1000, '\n');
+        cout << "Coba lagi: ";
         cin >> nilai;
     }
     return nilai;

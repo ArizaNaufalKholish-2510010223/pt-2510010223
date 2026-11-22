@@ -99,7 +99,7 @@ string bacaNama() {
     string nama;
     bool sah = false;
     do {
-        cout << "Nama      : ";
+        cout << "Nama: ";
         getline(cin, nama);
         int panjang = nama.length();
         bool ada_huruf = false;

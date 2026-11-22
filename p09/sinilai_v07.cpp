@@ -121,18 +121,22 @@ string bacaNama() {
         }
     } while (!sah);
 
-    int panjang = nama.length();
-    bool awal_kata = true;
-    for (int k = 0; k < panjang; k++) {
-        if (nama[k] == ' ') {
-            awal_kata = true;
-        } else if (awal_kata) {
-            nama[k] = toupper(nama[k]);
-            awal_kata = false;
-        } else {
-            nama[k] = tolower(nama[k]);
+        bool awal_kata = true;
+        int panjang_nama = nama.length();
+
+        for (int j = 0; j < panjang_nama; j++) {
+            if (nama[j] == ' ') {
+                awal_kata = true;
+            } else {
+                if (awal_kata) {
+                    nama[j] = toupper(nama[j]);
+                } else {
+                    nama[j] = tolower(nama[j]);
+                }
+                awal_kata = false;
+            }
         }
-    }
+        
     return nama;
 }
 

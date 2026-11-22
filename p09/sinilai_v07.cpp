@@ -120,7 +120,6 @@ string bacaNama() {
             sah = true;
         }
     } while (!sah);
-
         bool awal_kata = true;
         int panjang_nama = nama.length();
 
@@ -144,15 +143,20 @@ string bacaNama() {
 //         Pola: cetak label lalu ": ", baca, while (cin.fail() || di luar 0..100) { clear; ignore; pesan; baca lagi }.
 //         Pesan penolakan: "Harus angka 0 sampai 100. " diikuti label dan ": ". Kembalikan nilai yang sah.
 double bacaKomponen(string label) {
-   double nilai = 0;
+    double nilai = 0;
     cout << label << ": ";
     cin >> nilai;
 
     while (cin.fail() || nilai < 0 || nilai > 100) {
-    cin.clear();
-    cin.ignore(1000, '\n');
-    cout << "Harus angka 0 sampai 100. " << label << ": ";
-    cin >> nilai;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Itu bukan angka. " << label << ":";
+        } else {
+            cout << "Harus 0 sampai 100. " << label << ": ";
+        }
+        cout << "Coba lagi: ";
+        cin >> nilai;
     }
     return nilai;
 }

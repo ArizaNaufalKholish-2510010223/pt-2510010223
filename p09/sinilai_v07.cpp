@@ -142,21 +142,17 @@ string bacaNama() {
 
 // TODO 1: pindahkan SATU salinan pembacaan aman v0.6 ke sini, dengan label dari parameter.
 //         Pola: cetak label lalu ": ", baca, while (cin.fail() || di luar 0..100) { clear; ignore; pesan; baca lagi }.
+//         Pesan penolakan: "Harus angka 0 sampai 100. " diikuti label dan ": ". Kembalikan nilai yang sah.
 double bacaKomponen(string label) {
    double nilai = 0;
     cout << label << ": ";
     cin >> nilai;
 
     while (cin.fail() || nilai < 0 || nilai > 100) {
-        if (cin.fail()) {
-            cin.clear();
-            cin.ignore(1000, '\n');
-            cout << "Itu bukan angka. ";
-        } else {
-            cout << "Harus 0 sampai 100. ";
-        }
-        cout << "Coba lagi: ";
-        cin >> nilai;
+    cin.clear();
+    cin.ignore(1000, '\n');
+    cout << "Harus angka 0 sampai 100. " << label << ": ";
+    cin >> nilai;
     }
     return nilai;
 }

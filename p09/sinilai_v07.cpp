@@ -153,7 +153,7 @@ double bacaKomponen(string label) {
             cin.ignore(1000, '\n');
             cout << "Itu bukan angka. " << label << "      : ";
         } else {
-            cout << "Harus 0 sampai 100. " << label << "   : ";
+            cout << "Harus angka 0 sampai 100. " << label << "   : ";
         }
         cout << "Coba lagi: ";
         cin >> nilai;

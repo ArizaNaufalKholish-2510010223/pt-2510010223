@@ -151,9 +151,9 @@ double bacaKomponen(string label) {
         if (cin.fail()) {
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "Itu bukan angka. " << label << "      : ";
+            cout << "Itu bukan angka. " << label << ": ";
         } else {
-            cout << "Harus angka 0 sampai 100. " << label << "   : ";
+            cout << "Harus angka 0 sampai 100. " << label << ": ";
         }
         cout << "Coba lagi: ";
         cin >> nilai;

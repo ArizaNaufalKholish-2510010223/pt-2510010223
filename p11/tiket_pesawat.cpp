@@ -1,4 +1,4 @@
-// Kasir Kantin Kampus, tahap 3 (lengkap): semua fungsi pada bagan hierarki sudah dirinci.
+// Pembelian Tiket, tahap 3 (lengkap): semua fungsi pada bagan hierarki sudah dirinci.
 // Bandingkan dengan kantin_tahap1.cpp (kerangka) dan kantin_tahap2.cpp: main tidak pernah berubah
 // sejak tahap 1; yang berubah hanya isi fungsi-fungsi yang satu per satu diisi.
 #include <iomanip>

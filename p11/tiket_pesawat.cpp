@@ -20,17 +20,17 @@ int indeksTerlaris(const int terjual[], int jumlah);
 
 int main() {
     string nama[MAKS_MENU] = {"Banjar Baru - Jakarta", "Banjar Baru - Surabaya", "Banjar Baru - Singapura", "Banjar Baru - Kuala Lumpur", "Banjar Baru - Bangkok"};
-    int harga[MAKS_MENU] = {1100000, 850000, 1800000, 150000, 8000};
-    int stok[MAKS_MENU] = {10, 8, 20, 15, 12};
+    int harga[MAKS_MENU] = {1100000, 850000, 1800000, 1500000, 130000};
+    int stok[MAKS_MENU] = {20, 25, 18, 13, 12};
     int terjual[MAKS_MENU] = {};
     int jumlah_menu = 5;
 
     int pilihan = 0;
     do {
-        cout << "\n=== Kasir Kantin Kampus ===\n";
-        cout << "1. Lihat menu\n";
-        cout << "2. Layani pembeli\n";
-        cout << "3. Rekap penjualan\n";
+        cout << "\n=== Tiket Pesawat ===\n";
+        cout << "1. Lihat menu pesawat\n";
+        cout << "2. Layanan pembeli tiket\n";
+        cout << "3. Rekap penjualan tiket\n";
         cout << "0. Selesai\n";
         pilihan = bacaBulat("Pilihan", 0, 3);
 
@@ -45,7 +45,7 @@ int main() {
                 cetakRekap(nama, harga, terjual, jumlah_menu);
                 break;
             default:
-                cout << "Kasir ditutup. Terima kasih.\n";
+                cout << "Tempat Beli Tiket ditutup. Terima kasih.\n";
         }
     } while (pilihan != 0);
     return 0;
@@ -53,10 +53,10 @@ int main() {
 
 // Mencetak daftar menu bernomor 1 sampai jumlah beserta harga dan sisa stok.
 void tampilkanMenu(const string nama[], const int harga[], const int stok[], int jumlah) {
-    cout << "\nNo  Menu            Harga  Stok\n";
+    cout << "\n   No         Menu                           Harga      Stok\n";
     for (int i = 0; i < jumlah; i++) {
-        cout << setw(2) << i + 1 << "  " << left << setw(14) << nama[i]
-             << right << setw(7) << harga[i] << setw(6) << stok[i] << "\n";
+        cout << setw(4) << i + 1 << "  " << left << setw(32) << nama[i]
+             << right << setw(12) << harga[i] << setw(8) << stok[i] << "\n";
     }
 }
 
@@ -92,20 +92,20 @@ void layaniPembeli(const string nama[], const int harga[], int stok[], int terju
 // Rekap seluruh penjualan sejak kasir dibuka, termasuk menu terlaris.
 void cetakRekap(const string nama[], const int harga[], const int terjual[], int jumlah) {
     int total = 0;
-    int porsi = 0;
-    cout << "\n--- Rekap Penjualan ---\n";
+    int TotalTiketTerjual = 0;
+    cout << "\n--- Rekap Penjualan Tiket ---\n";
     for (int i = 0; i < jumlah; i++) {
         if (terjual[i] > 0) {
-            cout << left << setw(14) << nama[i] << right << setw(4) << terjual[i]
-                 << " x " << setw(6) << harga[i] << " = " << setw(7) << terjual[i] * harga[i] << "\n";
+            cout << left << setw(4) << nama[i] << right << setw(32) << terjual[i]
+                 << " x " << setw(12) << harga[i] << " = " << setw(8) << terjual[i] * harga[i] << "\n";
             total += terjual[i] * harga[i];
-            porsi += terjual[i];
+            TotalTiketTerjual += terjual[i];
         }
     }
     cout << "Total pendapatan : " << total << "\n";
-    if (porsi > 0) {
+    if (TotalTiketTerjual > 0) {
         int t = indeksTerlaris(terjual, jumlah);
-        cout << "Terlaris         : " << nama[t] << " (" << terjual[t] << " porsi)\n";
+        cout << "Terlaris         : " << nama[t] << " (" << terjual[t] << " tiket)\n";
     } else {
         cout << "Belum ada penjualan.\n";
     }
@@ -131,8 +131,8 @@ int cetakStruk(const string nama[], const int harga[], const int beli[], int jum
     cout << "\n--- Struk ---\n";
     for (int i = 0; i < jumlah; i++) {
         if (beli[i] > 0) {
-            cout << left << setw(14) << nama[i] << right << setw(3) << beli[i]
-                 << " x " << setw(6) << harga[i] << " = " << setw(7) << beli[i] * harga[i] << "\n";
+            cout << left << setw(4) << nama[i] << right << setw(32) << beli[i]
+                 << " x " << setw(12) << harga[i] << " = " << setw(8) << beli[i] * harga[i] << "\n";
             total += beli[i] * harga[i];
         }
     }

@@ -25,5 +25,6 @@ Folder `p11` di repository `pt-NPM` berisi `rancangan.md` (mengikuti format, bol
 Lihat Modul Pertemuan 11 bagian E.
 
 ## Deklarasi AI
+AI 0 tidak menggunakan apapun
 
 Tuliskan AI yang digunakan, prompt, dan umpan balik AI

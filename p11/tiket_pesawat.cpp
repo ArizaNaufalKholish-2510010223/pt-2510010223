@@ -20,7 +20,7 @@ int indeksTerlaris(const int terjual[], int jumlah);
 
 int main() {
     string nama[MAKS_MENU] = {"Banjar Baru - Jakarta", "Banjar Baru - Surabaya", "Banjar Baru - Singapura", "Banjar Baru - Kuala Lumpur", "Banjar Baru - Bangkok"};
-    int harga[MAKS_MENU] = {1100000, 850000, 1800000, 1500000, 130000};
+    int harga[MAKS_MENU] = {1100000, 850000, 1800000, 1500000, 1300000};
     int stok[MAKS_MENU] = {20, 25, 18, 13, 12};
     int terjual[MAKS_MENU] = {};
     int jumlah_menu = 5;

@@ -12,11 +12,11 @@ Program terminal C++ untuk membantu petugas menjual tiket pada lima rute penerba
 
 ## Menjalankan program
 
-Dari folder `p11`, jalankan:
+Dari folder `p11` di Git Bash, jalankan:
 
-```powershell
-g++ -std=c++20 -Wall -Wextra -Wpedantic tiket_pesawat.cpp -o tiket_pesawat.exe
-.\tiket_pesawat.exe
+```bash
+g++ -std=c++20 -Wall -Wextra -Wpedantic -g tiket_pesawat.cpp -o tiket_pesawat
+./tiket_pesawat
 ```
 
 Periksa hasil uji yang direncanakan pada bagian 6 di `rancangan.md`. Program mencetak nominal sebagai bilangan bulat rupiah tanpa awalan `Rp` atau pemisah ribuan.
@@ -24,5 +24,5 @@ Periksa hasil uji yang direncanakan pada bagian 6 di `rancangan.md`. Program men
 ## Deklarasi AI - Label AI 1
 
 - **Alat:** ChatGPT (Quantic Agent).
-- **Untuk apa:** Menjelaskan umpan balik tentang format pengumpulan, membandingkan rancangan DOCX yang sudah diisi dengan modul dan kode, menata isi rancangan tersebut ke Markdown, serta memeriksa README dan contoh masukan. AI tidak digunakan untuk menulis algoritme atau fungsi C++.
+- **Untuk apa:** Menjelaskan umpan balik tentang format pengumpulan, membandingkan rancangan DOCX yang sudah diisi dengan modul dan kode, menyusun `rancangan.md` dari DOCX tersebut, membantu merapikan README dan contoh masukan, serta memeriksa hasil build dan uji. AI tidak digunakan untuk menulis algoritme atau fungsi C++.
 - **Cara memeriksa:** Cocokkan enam bagian `rancangan.md` dengan format pada modul, cocokkan bagan dan tabel fungsi dengan `tiket_pesawat.cpp`, bangun program dengan perintah di atas, lalu jalankan lima uji pada bagian 6 rancangan.

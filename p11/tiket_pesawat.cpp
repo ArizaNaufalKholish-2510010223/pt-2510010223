@@ -1,6 +1,5 @@
-// Pembelian Tiket, tahap 3 (lengkap): semua fungsi pada bagan hierarki sudah dirinci.
-// Bandingkan dengan kantin_tahap1.cpp (kerangka) dan kantin_tahap2.cpp: main tidak pernah berubah
-// sejak tahap 1; yang berubah hanya isi fungsi-fungsi yang satu per satu diisi.
+// Penjualan Tiket Pesawat: implementasi akhir sesuai bagan pada rancangan.md.
+// Data rute disimpan dalam larik sejajar dan diteruskan ke fungsi melalui parameter.
 #include <iomanip>
 #include <iostream>
 #include <string>
@@ -89,7 +88,7 @@ void layaniPembeli(const string nama[], const int harga[], int stok[], int terju
     }
 }
 
-// Rekap seluruh penjualan sejak kasir dibuka, termasuk menu terlaris.
+// Rekap seluruh penjualan sejak program dibuka, termasuk rute terlaris.
 void cetakRekap(const string nama[], const int harga[], const int terjual[], int jumlah) {
     int total = 0;
     int TotalTiketTerjual = 0;

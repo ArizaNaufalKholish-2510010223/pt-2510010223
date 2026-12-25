@@ -1,34 +1,35 @@
 # Rancangan Top-Down: Penjualan Tiket Pesawat
 
-| Identitas | Isi |
+| Identitas | Keterangan |
 | --- | --- |
-| Nama / NPM | Ariza Naufal Kholish / 2510010223 |
-| Pertemuan | 11 |
-| Judul program | Penjualan Tiket Pesawat |
+| Mata kuliah | Pemrograman Terstruktur |
+| Pertemuan | 11 - Perancangan Top-Down dan Penyempurnaan Bertahap |
+| Nama | Ariza Naufal Kholish |
+| NPM | 2510010223 |
 
-## 1. Masalah dan Pengguna
+## 1. Masalah dan pengguna
 
-Program ini dipakai petugas untuk menjual tiket pesawat dari Banjar Baru ke lima tujuan. Petugas bisa melihat harga dan sisa kursi sebelum melayani pembeli. Setelah pembelian selesai, program mencetak struk, mengurangi stok, dan mencatat tiket yang terjual. Petugas juga bisa melihat total pendapatan serta rute yang paling laris.
+Program terminal ini membantu petugas menjual tiket untuk lima rute penerbangan dari Banjar Baru. Petugas dapat melihat harga dan stok, melayani beberapa pembeli, mencetak struk, serta melihat rekap penjualan. Satu sesi dianggap selesai ketika transaksi yang sah mengurangi stok, menambah jumlah tiket terjual, dan menghasilkan total pendapatan serta rute terlaris yang benar.
 
-## 2. Data yang Disimpan
+## 2. Data yang disimpan
 
-Data tiap rute disimpan pada indeks yang sama di larik `nama`, `harga`, `stok`, dan `terjual`. Daya tampungnya 10 rute, tetapi yang dipakai saat ini hanya 5. Larik `beli` dipakai sementara untuk mencatat pesanan seorang pembeli.
+Larik `nama`, `harga`, `stok`, dan `terjual` sejajar: indeks yang sama menunjuk rute yang sama. Kapasitasnya `MAKS_MENU = 10`, dengan lima rute aktif. Larik `beli` hanya dipakai selama satu transaksi di dalam `layaniPembeli`.
 
-| Larik atau variabel | Tipe | Isi | Berubah? |
+| Data | Tipe | Isi | Berubah saat program berjalan? |
 | --- | --- | --- | --- |
-| `nama[MAKS_MENU]` | `string[10]` | Nama tujuan penerbangan | Tidak |
-| `harga[MAKS_MENU]` | `int[10]` | Harga satu tiket | Tidak |
-| `stok[MAKS_MENU]` | `int[10]` | Sisa kursi untuk tiap rute | Ya |
-| `terjual[MAKS_MENU]` | `int[10]` | Banyak tiket yang sudah terjual | Ya |
-| `beli[MAKS_MENU]` | `int[10]` | Banyak tiket yang dipilih satu pembeli | Ya, selama transaksi |
-| `jumlah_menu` | `int` | Banyak rute yang dipakai, yaitu 5 | Tidak |
+| `nama[MAKS_MENU]` | `string[10]` | Nama rute penerbangan; lima slot terpakai. | Tidak |
+| `harga[MAKS_MENU]` | `int[10]` | Harga tiket setiap rute dalam rupiah. | Tidak |
+| `stok[MAKS_MENU]` | `int[10]` | Jumlah kursi yang masih tersedia pada setiap rute. | Ya |
+| `terjual[MAKS_MENU]` | `int[10]` | Jumlah tiket yang terjual sejak program dibuka. | Ya |
+| `beli[MAKS_MENU]` | `int[10]` | Jumlah tiket yang dipesan satu pembeli; larik lokal di `layaniPembeli`. | Ya, selama transaksi |
+| `jumlah_menu` | `int` | Jumlah rute aktif, yaitu 5. | Tidak |
 
-Program tidak menyimpan data ke berkas; data penjualan hanya ada selama program berjalan.
+Program ini tidak menggunakan berkas penyimpanan.
 
-## 3. Bagan Hierarki
+## 3. Bagan hierarki fungsi
 
 ```text
-main() [menu berulang]
+main() [menu utama berulang]
 ├── bacaBulat() [pilihan menu]
 ├── tampilkanMenu()
 ├── layaniPembeli()
@@ -39,30 +40,38 @@ main() [menu berulang]
     └── indeksTerlaris()
 ```
 
-## 4. Tabel Fungsi
+`tampilkanMenu` dan `bacaBulat` digambar pada setiap tempat pemanggilannya. `main` mengatur menu dan memanggil fungsi; rincian transaksi, struk, serta rekap berada dalam fungsi masing-masing.
 
-| Fungsi | Tugas | Parameter (const?) | Kembalian | Tahap |
+## 4. Tabel fungsi
+
+| Fungsi | Tugas | Parameter dan perubahan data | Kembalian | Tahap |
 | --- | --- | --- | --- | ---: |
-| `main()` | Menampilkan menu utama sampai petugas memilih selesai | Tidak ada | `int` | 1 |
-| `tampilkanMenu()` | Menunjukkan harga dan sisa kursi tiap rute | `nama`, `harga`, `stok`: const; `jumlah`: int | `void` | 2 |
-| `layaniPembeli()` | Mengurus pesanan satu pembeli | `nama`, `harga`: const; `stok`, `terjual`: diubah; `jumlah`: int | `void` | 3 |
-| `cetakRekap()` | Menampilkan hasil penjualan dan rute terlaris | `nama`, `harga`, `terjual`: const; `jumlah`: int | `void` | 2 |
-| `bacaBulat()` | Meminta angka sampai masuk ke rentang yang benar | `label`: string; `bawah`, `atas`: int | `int` | 2 |
-| `cetakStruk()` | Menampilkan rincian pesanan dan menghitung totalnya | `nama`, `harga`, `beli`: const; `jumlah`: int | `int` | 3 |
-| `indeksTerlaris()` | Mencari posisi rute dengan penjualan terbanyak | `terjual`: const; `jumlah`: int | `int` | 2 |
+| `main()` | Menjalankan menu utama secara berulang. | Tidak ada parameter. | `int` | 1 |
+| `bacaBulat()` | Membaca bilangan bulat dalam rentang yang diizinkan. | `label`: `string`; `bawah`, `atas`: `int`. | `int` | 2 |
+| `tampilkanMenu()` | Menampilkan daftar rute beserta harga dan stok. | `nama`, `harga`, `stok`: larik hanya baca (`const`); `jumlah`: `int`. | `void` | 2 |
+| `indeksTerlaris()` | Menentukan indeks rute dengan penjualan terbanyak. | `terjual`: larik hanya baca (`const`); `jumlah`: `int`. | `int` | 2 |
+| `cetakRekap()` | Mencetak ringkasan penjualan beserta rute terlaris. | `nama`, `harga`, `terjual`: larik hanya baca (`const`); `jumlah`: `int`. | `void` | 2 |
+| `cetakStruk()` | Mencetak struk dan mengembalikan total pembelian. | `nama`, `harga`, `beli`: larik hanya baca (`const`); `jumlah`: `int`. | `int` | 3 |
+| `layaniPembeli()` | Memproses satu transaksi hingga data penjualan diperbarui. | `nama`, `harga`: larik hanya baca (`const`); `stok`, `terjual`: larik yang diubah; `jumlah`: `int`. | `void` | 3 |
 
-## 5. Rencana Tahap
+## 5. Rencana tahap
 
-| Tahap | Fungsi yang dirinci | Yang bisa dicoba |
+| Tahap | Fungsi yang dirinci | Yang dapat dicoba setelah tahap ini |
 | ---: | --- | --- |
-| 1 | `main` dibuat lengkap; enam fungsi lainnya masih stub | Menu bisa dipilih berulang kali dan memanggil fungsi sementara |
-| 2 | `bacaBulat`, `tampilkanMenu`, `indeksTerlaris`, `cetakRekap` | Masukan diperiksa; daftar rute dan rekap bisa dilihat |
-| 3 | `cetakStruk`, `layaniPembeli` | Pembelian dan struk bisa dicoba; stok serta rekap ikut berubah |
+| 1 | `main` lengkap; enam fungsi lain berupa *stub*. | Menu berulang dapat dipilih dan setiap pilihan memanggil *stub* terkait. |
+| 2 | `bacaBulat`, `tampilkanMenu`, `indeksTerlaris`, `cetakRekap`. | Masukan divalidasi; daftar rute dan rekap dapat ditampilkan. |
+| 3 | `cetakStruk`, `layaniPembeli`. | Pembelian, struk, perubahan stok, dan rekap dapat diuji bersama. |
 
-## 6. Uji yang Direncanakan
+Setiap tahap direncanakan tetap dapat dibangun dan dijalankan sebelum fungsi tahap berikutnya dirinci.
 
-1. **Pembelian biasa:** beli 2 tiket Jakarta. Total pada struk harus `2200000`, stok Jakarta tinggal 18, dan rekap mencatat 2 tiket terjual.
-2. **Salah ketik:** masukkan `abc` saat memilih menu utama. Program harus meminta angka lagi, bukan berhenti.
-3. **Melebihi stok:** coba beli 21 tiket Jakarta saat stoknya 20, lalu masukkan 20. Angka 21 harus ditolak. Setelah membeli 20 tiket, rute Jakarta harus dinyatakan habis.
-4. **Dua pembeli:** pembeli pertama mengambil 2 tiket Jakarta. Pembeli kedua mengambil 1 tiket Jakarta dan 1 tiket Surabaya. Stok akhirnya 17 dan 24; total pendapatan `4150000`; Jakarta menjadi rute terlaris dengan 3 tiket.
-5. **Tidak jadi membeli:** akhiri transaksi tanpa memilih rute. Rekap tetap menunjukkan pendapatan 0 dan pesan `Belum ada penjualan.`
+## 6. Uji yang direncanakan
+
+Nominal pada keluaran program dicetak sebagai bilangan bulat rupiah tanpa awalan `Rp` atau pemisah ribuan.
+
+| No. | Jenis uji | Masukan atau langkah | Hasil yang diharapkan |
+| ---: | --- | --- | --- |
+| 1 | Alur normal | Beli 2 tiket Jakarta, lalu lihat rekap. | Struk menunjukkan `2200000`; rekap mencatat 2 tiket Jakarta; stok Jakarta menjadi 18. |
+| 2 | Salah tipe | Ketik `abc` pada pilihan menu utama. | Masukan ditolak dan petugas diminta mengisi ulang tanpa menghentikan program. |
+| 3 | Batas stok | Minta 21 tiket Jakarta saat stok 20, kemudian isi 20; pilih Jakarta lagi. | Permintaan 21 ditolak; pembelian 20 diterima; pilihan Jakarta berikutnya menyatakan stok habis. |
+| 4 | Perubahan larik | Pembeli pertama membeli 2 Jakarta; pembeli kedua membeli 1 Jakarta dan 1 Surabaya; lalu lihat rekap. | Stok Jakarta menjadi 17 dan Surabaya 24; total rekap `4150000`; Jakarta terlaris dengan 3 tiket. |
+| 5 | Transaksi kosong | Akhiri transaksi tanpa memilih rute. | Tidak ada pembelian; rekap tetap `0` dan menampilkan "Belum ada penjualan." |

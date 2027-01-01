@@ -61,8 +61,7 @@ Folder `p03` di repository `pt-NPM` berisi `sinilai_v02.cpp` dan  `README.md`. L
 
 ## Deklarasi AI
 
-A1
-Menggunakan AI Chat Gpt untuk konsultasi masalah soal apakah sudah benar atau belum dan menggunakan untuk push github
+Menggunakan AI 1 Untuk Menggunakan Chat Gpt untuk konsultasi masalah soal apakah sudah benar atau belum dan menggunakan untuk push github
 berikut promptnya:
 
 # pengguna: cara menampilakn input saat outputnya munuclkaya 17 dibagi 5 adalah... di cpp

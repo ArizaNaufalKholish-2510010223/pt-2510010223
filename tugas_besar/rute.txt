@@ -1,0 +1,5 @@
+B01 08:00 30 30 85000 Palangka Raya
+B02 09:30 25 25 60000 Kuala Kapuas
+B03 11:00 32 32 75000 Kandangan
+B04 14:15 35 35 145000 Batulicin
+B05 18:30 28 26 120000 Tanjung
